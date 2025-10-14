@@ -1,9 +1,25 @@
 import Header from "@/components/Header";
 import LawCard from "@/components/LawCard";
+import CricketAI from "@/components/CricketAI";
+import NRRCalculator from "@/components/NRRCalculator";
+import DLSCalculator from "@/components/DLSCalculator";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { cricketLaws } from "@/data/cricketLaws";
 import { Users, Flag, Target, Shield, Trophy, AlertCircle, Ruler, Circle } from "lucide-react";
 import heroImage from "@/assets/cricket-hero.jpg";
 
-const cricketLaws = [
+const lawIcons: { [key: number]: React.ReactNode } = {
+  1: <Users className="h-6 w-6" />,
+  2: <Flag className="h-6 w-6" />,
+  3: <Target className="h-6 w-6" />,
+  4: <Circle className="h-6 w-6" />,
+  5: <Ruler className="h-6 w-6" />,
+  6: <Shield className="h-6 w-6" />,
+  7: <Ruler className="h-6 w-6" />,
+  8: <Trophy className="h-6 w-6" />,
+};
+
+const oldLaws = [
   {
     number: 1,
     title: "The Players",
@@ -117,26 +133,46 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Laws Grid */}
+      {/* Main Content */}
       <section className="container mx-auto px-4 py-16">
-        <div className="mb-12 text-center">
-          <h2 className="mb-4 text-3xl font-bold text-primary">Explore the Laws</h2>
-          <p className="text-muted-foreground">
-            Comprehensive regulations covering every aspect of the game
-          </p>
-        </div>
-        
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {cricketLaws.map((law) => (
-            <LawCard
-              key={law.number}
-              number={law.number}
-              title={law.title}
-              description={law.description}
-              icon={law.icon}
-            />
-          ))}
-        </div>
+        <Tabs defaultValue="laws" className="w-full">
+          <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-4 mb-8">
+            <TabsTrigger value="laws">Laws</TabsTrigger>
+            <TabsTrigger value="ai">AI Assistant</TabsTrigger>
+            <TabsTrigger value="nrr">NRR</TabsTrigger>
+            <TabsTrigger value="dls">DLS</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="laws">
+            <div className="mb-12 text-center">
+              <h2 className="mb-4 text-3xl font-bold text-primary">All 42 Laws of Cricket</h2>
+              <p className="text-muted-foreground">Comprehensive regulations covering every aspect of the game</p>
+            </div>
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {cricketLaws.map((law) => (
+                <LawCard
+                  key={law.number}
+                  number={law.number}
+                  title={law.title}
+                  description={law.description}
+                  icon={lawIcons[law.number] || <Shield className="h-6 w-6" />}
+                />
+              ))}
+            </div>
+          </TabsContent>
+
+          <TabsContent value="ai">
+            <CricketAI />
+          </TabsContent>
+
+          <TabsContent value="nrr">
+            <NRRCalculator />
+          </TabsContent>
+
+          <TabsContent value="dls">
+            <DLSCalculator />
+          </TabsContent>
+        </Tabs>
       </section>
 
       {/* Footer */}
