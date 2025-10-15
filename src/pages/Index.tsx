@@ -1,5 +1,7 @@
+import { useState } from "react";
 import Header from "@/components/Header";
 import LawCard from "@/components/LawCard";
+import LawDetail from "@/components/LawDetail";
 import CricketAI from "@/components/CricketAI";
 import NRRCalculator from "@/components/NRRCalculator";
 import DLSCalculator from "@/components/DLSCalculator";
@@ -96,6 +98,14 @@ const oldLaws = [
 ];
 
 const Index = () => {
+  const [selectedLaw, setSelectedLaw] = useState<typeof cricketLaws[0] | null>(null);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  const handleLawClick = (law: typeof cricketLaws[0]) => {
+    setSelectedLaw(law);
+    setIsDialogOpen(true);
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
@@ -158,9 +168,15 @@ const Index = () => {
                   title={law.title}
                   description={law.description}
                   icon={lawIcons[law.number] || <Shield className="h-6 w-6" />}
+                  onClick={() => handleLawClick(law)}
                 />
               ))}
             </div>
+            <LawDetail 
+              law={selectedLaw} 
+              open={isDialogOpen} 
+              onOpenChange={setIsDialogOpen} 
+            />
           </TabsContent>
 
           <TabsContent value="ai">

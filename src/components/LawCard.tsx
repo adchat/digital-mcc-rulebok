@@ -6,11 +6,12 @@ interface LawCardProps {
   title: string;
   description: string;
   icon: React.ReactNode;
+  onClick?: () => void;
 }
 
-const LawCard = ({ number, title, description, icon }: LawCardProps) => {
+const LawCard = ({ number, title, description, icon, onClick }: LawCardProps) => {
   return (
-    <Card className="group cursor-pointer transition-all hover:shadow-lg hover:scale-[1.02]">
+    <Card className="group cursor-pointer transition-all hover:shadow-lg hover:scale-[1.02]" onClick={onClick}>
       <CardHeader>
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
