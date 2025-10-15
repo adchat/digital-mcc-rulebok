@@ -1,16 +1,18 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Bot, Send } from "lucide-react";
+import { Keyboard } from "@/components/ui/keyboard";
 
 const CricketAI = () => {
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Array<{ role: string; content: string }>>([]);
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const sendMessage = async () => {
     if (!input.trim()) return;
@@ -35,15 +37,15 @@ const CricketAI = () => {
   };
 
   return (
-    <Card className="h-[600px] flex flex-col">
+    <Card className="flex flex-col">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Bot className="h-5 w-5" />
           Cricket Rules Assistant
         </CardTitle>
       </CardHeader>
-      <CardContent className="flex-1 flex flex-col gap-4">
-        <div className="flex-1 overflow-y-auto space-y-4 p-4 bg-muted/30 rounded-lg">
+      <CardContent className="flex flex-col gap-4">
+        <div className="h-[300px] overflow-y-auto space-y-4 p-4 bg-muted/30 rounded-lg">
           {messages.length === 0 && (
             <p className="text-muted-foreground text-center">Ask me anything about cricket laws and rules!</p>
           )}
@@ -57,16 +59,24 @@ const CricketAI = () => {
         </div>
         <div className="flex gap-2">
           <Textarea
+            ref={textareaRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask about cricket laws..."
             onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && (e.preventDefault(), sendMessage())}
+            rows={2}
           />
           <Button onClick={sendMessage} disabled={loading} size="icon">
             <Send className="h-4 w-4" />
           </Button>
         </div>
       </CardContent>
+      <Keyboard
+        type="full"
+        onKeyPress={(key) => setInput(prev => prev + key)}
+        onDelete={() => setInput(prev => prev.slice(0, -1))}
+        onEnter={sendMessage}
+      />
     </Card>
   );
 };

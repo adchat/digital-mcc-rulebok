@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Target } from "lucide-react";
+import { Keyboard } from "@/components/ui/keyboard";
 
 const SituationAnalyzer = () => {
   const [situation, setSituation] = useState("");
@@ -16,6 +17,7 @@ const SituationAnalyzer = () => {
   const [analysis, setAnalysis] = useState("");
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const analyzeSituation = async () => {
     if (!situation.trim() && !currentScore) {
@@ -62,11 +64,12 @@ Analyze this cricket match situation and provide strategic insights.`;
         <div className="space-y-2">
           <Label htmlFor="situation">Describe the Match Situation</Label>
           <Textarea
+            ref={textareaRef}
             id="situation"
             value={situation}
             onChange={(e) => setSituation(e.target.value)}
             placeholder="e.g., Chasing 280 in 50 overs, pitch offering turn..."
-            rows={4}
+            rows={3}
           />
         </div>
         <div className="grid gap-4 md:grid-cols-3">
@@ -109,6 +112,12 @@ Analyze this cricket match situation and provide strategic insights.`;
           </Card>
         )}
       </CardContent>
+      <Keyboard
+        type="full"
+        onKeyPress={(key) => setSituation(prev => prev + key)}
+        onDelete={() => setSituation(prev => prev.slice(0, -1))}
+        onEnter={analyzeSituation}
+      />
     </Card>
   );
 };
