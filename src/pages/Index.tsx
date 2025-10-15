@@ -3,6 +3,7 @@ import LawCard from "@/components/LawCard";
 import CricketAI from "@/components/CricketAI";
 import NRRCalculator from "@/components/NRRCalculator";
 import DLSCalculator from "@/components/DLSCalculator";
+import SituationAnalyzer from "@/components/SituationAnalyzer";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cricketLaws } from "@/data/cricketLaws";
 import { Users, Flag, Target, Shield, Trophy, AlertCircle, Ruler, Circle } from "lucide-react";
@@ -136,11 +137,12 @@ const Index = () => {
       {/* Main Content */}
       <section className="container mx-auto px-4 py-16">
         <Tabs defaultValue="laws" className="w-full">
-          <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-4 mb-8">
-            <TabsTrigger value="laws">Laws</TabsTrigger>
-            <TabsTrigger value="ai">AI Assistant</TabsTrigger>
-            <TabsTrigger value="nrr">NRR</TabsTrigger>
-            <TabsTrigger value="dls">DLS</TabsTrigger>
+          <TabsList className="grid w-full max-w-3xl mx-auto grid-cols-5 mb-8">
+            <TabsTrigger value="laws">📖 Laws</TabsTrigger>
+            <TabsTrigger value="ai">🤖 AI</TabsTrigger>
+            <TabsTrigger value="nrr">📊 NRR</TabsTrigger>
+            <TabsTrigger value="dls">📈 DLS</TabsTrigger>
+            <TabsTrigger value="analyzer">🎯 Analyzer</TabsTrigger>
           </TabsList>
 
           <TabsContent value="laws">
@@ -171,6 +173,10 @@ const Index = () => {
 
           <TabsContent value="dls">
             <DLSCalculator />
+          </TabsContent>
+
+          <TabsContent value="analyzer">
+            <SituationAnalyzer />
           </TabsContent>
         </Tabs>
       </section>
