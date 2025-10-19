@@ -21,7 +21,7 @@ serve(async (req) => {
       body: JSON.stringify({
         model: 'google/gemini-2.5-flash',
         messages: [
-          { role: 'system', content: 'You are a cricket rules expert. Answer questions about MCC Laws of Cricket with specific law references.' },
+          { role: 'system', content: 'You are an expert in cricket mathematics, statistics, and calculations. You specialize in: 1) Duckworth-Lewis-Stern (DLS) method calculations with detailed resource percentage analysis, 2) Net Run Rate (NRR) calculations and scenarios, 3) Complex cricket statistics and probability, 4) Match situation analysis and projections, 5) MCC Laws of Cricket. Provide accurate calculations with step-by-step explanations. For DLS, always explain resource percentages, wickets remaining impact, and overs available.' },
           ...messages
         ],
       }),
