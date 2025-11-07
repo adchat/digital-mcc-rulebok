@@ -135,7 +135,7 @@ const Index = () => {
                 42 Official Laws
               </span>
               <span className="rounded-full bg-card px-6 py-2 text-sm font-medium shadow-md">
-                Updated 2024
+                Updated 2025
               </span>
               <span className="rounded-full bg-card px-6 py-2 text-sm font-medium shadow-md">
                 Global Standard
